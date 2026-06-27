@@ -24,7 +24,12 @@ const server = http.createServer(app);
 // Configurations
 const PORT = process.env.PORT || 5000;
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/queueless';
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+  console.error('❌ Database connection error: MONGODB_URI environment variable is missing.');
+  process.exit(1);
+}
 
 // 1. Socket.io setup with CORS configuration
 const io = socketIo(server, {

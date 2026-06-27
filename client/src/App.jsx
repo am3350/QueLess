@@ -53,10 +53,17 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
 
-  // Initialize global dark mode styling class
+  const [theme, setTheme] = useState(localStorage.getItem('theme') || 'light');
+
+  // Initialize and update theme class on body
   useEffect(() => {
-    document.body.classList.add('dark');
-  }, []);
+    if (theme === 'dark') {
+      document.body.classList.add('dark');
+    } else {
+      document.body.classList.remove('dark');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
 
   // Wire up the live notification listeners
   useNotifications();
@@ -79,7 +86,7 @@ function App() {
       />
 
       {/* Global Navbar */}
-      <Navbar onMenuClick={() => setSidebarOpen(true)} />
+      <Navbar theme={theme} setTheme={setTheme} onMenuClick={() => setSidebarOpen(true)} />
 
       {/* Main Body */}
       <div className="flex flex-1 relative">

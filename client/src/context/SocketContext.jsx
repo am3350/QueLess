@@ -9,8 +9,9 @@ export const SocketProvider = ({ children }) => {
   const { user } = useAuth();
 
   useEffect(() => {
-    // Connect to server (proxy will reroute /socket.io requests)
-    const newSocket = io({
+    // Connect to server (proxy will reroute /socket.io requests if relative URL is used)
+    const socketUrl = import.meta.env.VITE_API_URL || undefined;
+    const newSocket = io(socketUrl, {
       withCredentials: true,
       autoConnect: true
     });

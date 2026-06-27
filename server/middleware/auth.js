@@ -28,7 +28,11 @@ const auth = async (req, res, next) => {
     }
 
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_super_secret_key');
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      return res.status(500).json({ success: false, message: 'Server configuration error: JWT secret is missing' });
+    }
+    const decoded = jwt.verify(token, secret);
     
     // Find user
     const user = await User.findById(decoded.id).select('-password');

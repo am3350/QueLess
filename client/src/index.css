@@ -4,34 +4,406 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-panel: #F1F5F9;
+  --border-color: #E2E8F0;
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-heading: #000000;
+  --accent-primary: #4F46E5;
+  --accent-primary-hover: #4338CA;
+  --accent-secondary: #06B6D4;
+  --accent-secondary-hover: #0891B2;
+  --accent-emerald: #10B981;
+  --accent-warning: #F59E0B;
+  --accent-danger: #EF4444;
+  --accent-danger-hover: #DC2626;
+  --shadow-card: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --shadow-card-hover: 0 6px 24px rgba(15, 23, 42, 0.08);
+  --input-bg: #FFFFFF;
+  --input-border: #CBD5E1;
+  --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.4);
+}
+
+body.dark {
+  --bg-page: #0F172A;
+  --bg-card: #1E293B;
+  --bg-panel: #111827;
+  --border-color: #334155;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-heading: #FFFFFF;
+  --accent-primary: #6366F1;
+  --accent-primary-hover: #4F46E5;
+  --accent-secondary: #22D3EE;
+  --accent-secondary-hover: #06B6D4;
+  --accent-emerald: #34D399;
+  --accent-warning: #FBBF24;
+  --accent-danger: #F87171;
+  --accent-danger-hover: #EF4444;
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 6px 24px rgba(0, 0, 0, 0.25);
+  --input-bg: #1E293B;
+  --input-border: #475569;
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.4);
+}
+
 @layer base {
   body {
-    @apply font-sans antialiased transition-colors duration-300;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 16px !important;
+    line-height: 1.65 !important;
+    letter-spacing: -0.011em !important;
+    background-color: var(--bg-page) !important;
+    color: var(--text-main) !important;
+    -webkit-font-smoothing: antialiased !important;
+    -moz-osx-font-smoothing: grayscale !important;
+    text-rendering: optimizeLegibility !important;
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
   }
   
-  /* Make sure background matches the theme */
-  body.dark {
-    @apply bg-brand-bgDark text-brand-textDark;
-  }
-  
+  body.dark,
   body:not(.dark) {
-    @apply bg-brand-bgLight text-brand-textLight;
+    background-color: var(--bg-page) !important;
+    color: var(--text-main) !important;
   }
 }
 
-/* Reusable Glassmorphism Cards */
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Force main background classes to adapt dynamically */
+.bg-brand-bgDark,
+.bg-brand-bgDark\/80 {
+  background-color: var(--bg-page) !important;
+  background: var(--bg-page) !important;
 }
 
-.glass-card-light {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+/* Force standard text dark overrides */
+.text-brand-textDark,
+.text-white {
+  color: var(--text-main) !important;
+}
+
+/* Headings clarity */
+h1, h2, h3, h4, h5, h6,
+h1.text-white, h2.text-white, h3.text-white, h4.text-white {
+  color: var(--text-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  text-rendering: optimizeLegibility !important;
+}
+
+/* Global Navigation & Layout */
+nav, 
+nav.bg-brand-bgDark\/80,
+nav.sticky {
+  background-color: var(--bg-card) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+}
+
+aside,
+aside.bg-brand-surfDark {
+  background-color: var(--bg-card) !important;
+  border-right: 1px solid var(--border-color) !important;
+}
+
+/* Cards & Section Overrides */
+.glass-card,
+.glass-card-light,
+.bg-brand-surfDark,
+.bg-white\/5,
+.bg-white\/3,
+.bg-brand-bgDark\/45 {
+  background-color: var(--bg-card) !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 10px !important;
+  box-shadow: var(--shadow-card) !important;
+  transition: all 0.25s ease !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Muted or nested info panels */
+.bg-brand-bgDark\/45,
+.bg-white\/3,
+.bg-white\/1 {
+  background-color: var(--bg-panel) !important;
+  background: var(--bg-panel) !important;
+}
+
+/* Card hover animations */
+.glass-card:hover,
+.bg-brand-surfDark:hover {
+  box-shadow: var(--shadow-card-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Borders & Dividers */
+.border-white\/5,
+.border-white\/10,
+.border-white\/20,
+.border-b,
+.border-t,
+.border-r,
+.border-l,
+.border-y,
+.divide-white\/5 > :not([hidden]) ~ :not([hidden]),
+.divide-y > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--border-color) !important;
+}
+
+/* Muted label contrast */
+.text-gray-300,
+.text-gray-400,
+.text-gray-500,
+.text-gray-600,
+.text-slate-400 {
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+}
+
+/* Active links and statuses */
+.text-brand-primary {
+  color: var(--accent-primary) !important;
+  font-weight: 600 !important;
+}
+
+.text-brand-secondary {
+  color: var(--accent-secondary) !important;
+  font-weight: 600 !important;
+}
+
+.text-brand-accent {
+  color: var(--accent-emerald) !important;
+  font-weight: 600 !important;
+}
+
+/* Force white text on action item text content */
+.bg-brand-primary .text-white,
+.bg-brand-primary span,
+.bg-brand-primary.text-white,
+.bg-brand-primary *,
+.bg-brand-secondary .text-white,
+.bg-brand-secondary span,
+.bg-brand-secondary *,
+.bg-brand-danger .text-white,
+.bg-brand-danger span,
+.bg-brand-danger *,
+.active .text-white,
+.active span,
+.active *,
+button.bg-brand-primary,
+button.bg-brand-primary *,
+a.bg-brand-primary,
+a.bg-brand-primary *,
+button.bg-brand-secondary,
+button.bg-brand-secondary *,
+button.bg-brand-danger,
+button.bg-brand-danger *,
+.bg-gradient-to-r,
+.bg-gradient-to-r * {
+  color: #FFFFFF !important;
+}
+
+/* Buttons System */
+button,
+.btn {
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+  padding: 10px 22px !important;
+  transition: all 0.25s ease !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* Primary Button Styling */
+button.bg-brand-primary,
+a.bg-brand-primary,
+input[type="submit"] {
+  background-color: var(--accent-primary) !important;
+  background: var(--accent-primary) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+button.bg-brand-primary:hover,
+a.bg-brand-primary:hover {
+  background-color: var(--accent-primary-hover) !important;
+  background: var(--accent-primary-hover) !important;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* Secondary & Danger Buttons */
+button.bg-brand-secondary {
+  background-color: var(--accent-secondary) !important;
+  background: var(--accent-secondary) !important;
+  color: #FFFFFF !important;
+}
+
+button.bg-brand-secondary:hover {
+  background-color: var(--accent-secondary-hover) !important;
+  background: var(--accent-secondary-hover) !important;
+}
+
+button.bg-brand-danger {
+  background-color: var(--accent-danger) !important;
+  background: var(--accent-danger) !important;
+  color: #FFFFFF !important;
+}
+
+button.bg-brand-danger:hover {
+  background-color: var(--accent-danger-hover) !important;
+  background: var(--accent-danger-hover) !important;
+}
+
+/* Outline Buttons */
+button.border-white\/10,
+a.border-white\/10 {
+  border: 1px solid var(--border-color) !important;
+  background: transparent !important;
+  color: var(--text-main) !important;
+  padding: 10px 22px !important;
+}
+
+button.border-white\/10:hover,
+a.border-white\/10:hover {
+  background-color: var(--bg-panel) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-main) !important;
+}
+
+/* Inputs & Forms */
+input,
+select,
+textarea {
+  background-color: var(--input-bg) !important;
+  border: 1px solid var(--input-border) !important;
+  border-radius: 8px !important;
+  color: var(--text-main) !important;
+  padding: 10px 14px !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  transition: all 0.25s ease !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none !important;
+  border-color: var(--accent-primary) !important;
+  box-shadow: var(--focus-ring) !important;
+}
+
+/* Input label overrides */
+label[htmlFor] {
+  background-color: var(--bg-card) !important;
+  color: var(--text-muted) !important;
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  padding: 0 6px !important;
+}
+
+.peer:focus ~ label {
+  color: var(--accent-primary) !important;
+  background-color: var(--bg-card) !important;
+}
+
+/* Table overrides */
+table {
+  background-color: var(--bg-card) !important;
+}
+
+thead tr,
+thead tr.bg-white\/5 {
+  background-color: var(--bg-panel) !important;
+  border-bottom: 2px solid var(--border-color) !important;
+}
+
+tbody tr {
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+tbody tr:hover,
+tbody tr.hover\:bg-white\/3:hover {
+  background-color: var(--bg-panel) !important;
+}
+
+/* Recharts and SVG charts styles */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--border-color) !important;
+  stroke-opacity: 1 !important;
+}
+
+.recharts-xAxis line,
+.recharts-yAxis line {
+  stroke: var(--border-color) !important;
+}
+
+.recharts-xAxis text,
+.recharts-yAxis text {
+  fill: var(--text-muted) !important;
+  font-size: 11px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+.recharts-bar-rect {
+  fill: var(--accent-primary) !important;
+  stroke-width: 0 !important;
+}
+
+.recharts-line-curve {
+  stroke: var(--accent-secondary) !important;
+  stroke-width: 2.5px !important;
+}
+
+.recharts-default-tooltip {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 8px !important;
+}
+
+.recharts-tooltip-label {
+  color: var(--text-main) !important;
+  font-weight: 600 !important;
+}
+
+/* Pie charts */
+.recharts-pie-sector:nth-child(5n+1) { fill: var(--accent-primary) !important; }
+.recharts-pie-sector:nth-child(5n+2) { fill: var(--accent-secondary) !important; }
+.recharts-pie-sector:nth-child(5n+3) { fill: var(--accent-emerald) !important; }
+.recharts-pie-sector:nth-child(5n+4) { fill: var(--accent-warning) !important; }
+.recharts-pie-sector:nth-child(5n+5) { fill: var(--accent-danger) !important; }
+
+/* Legends bullet colors */
+.space-y-3\.5 > div:nth-child(5n+1) > div:first-child { background-color: var(--accent-primary) !important; }
+.space-y-3\.5 > div:nth-child(5n+2) > div:first-child { background-color: var(--accent-secondary) !important; }
+.space-y-3\.5 > div:nth-child(5n+3) > div:first-child { background-color: var(--accent-emerald) !important; }
+.space-y-3\.5 > div:nth-child(5n+4) > div:first-child { background-color: var(--accent-warning) !important; }
+.space-y-3\.5 > div:nth-child(5n+5) > div:first-child { background-color: var(--accent-danger) !important; }
+
+/* Remove gradients & background highlights */
+.bg-gradient-to-r,
+.bg-gradient-to-b,
+.bg-gradient-to-tr,
+.bg-gradient-to-bl {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+.text-transparent {
+  color: inherit !important;
+  -webkit-text-fill-color: initial !important;
+  background-clip: initial !important;
+}
+
+.text-transparent.bg-clip-text {
+  color: var(--accent-primary) !important;
+  -webkit-text-fill-color: var(--accent-primary) !important;
 }
 
 /* Error Shake Animation */
@@ -55,20 +427,11 @@
   background: transparent;
 }
 
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.1);
+  background: rgba(79, 70, 229, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.2);
+  background: rgba(79, 70, 229, 0.4);
 }

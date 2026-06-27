@@ -5,7 +5,12 @@ const Service = require('./models/Service');
 const Appointment = require('./models/Appointment');
 const Token = require('./models/Token');
 
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/queueless';
+const MONGODB_URI = process.env.MONGODB_URI;
+
+if (!MONGODB_URI) {
+  console.error('❌ Error: MONGODB_URI is not defined in the environment.');
+  process.exit(1);
+}
 
 const seedDatabase = async () => {
   try {
