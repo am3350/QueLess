@@ -10,7 +10,10 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     // Connect to server (proxy will reroute /socket.io requests if relative URL is used)
-    const socketUrl = import.meta.env.VITE_API_URL || undefined;
+    let socketUrl = import.meta.env.VITE_API_URL || undefined;
+    if (socketUrl && socketUrl.endsWith('/api')) {
+      socketUrl = socketUrl.slice(0, -4);
+    }
     const newSocket = io(socketUrl, {
       withCredentials: true,
       autoConnect: true
